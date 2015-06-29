@@ -1,4 +1,4 @@
-# CSS Inliner - User Manual
+# CSS Inliner
 
 ## Turns CSS Style blocks into inlined style
 
