@@ -109,7 +109,7 @@ A basic example:
 Unit tests can be run from the command line using the following command.  test_premailer.py must be run from the command line.  
 
     >>> nosetests premailer/test_premailer.py   
-                         -
+
 ### Unknown Rules and Properties
 `@keyframes` raises a warning as is considered unknown since it is not in cssutils’ collection of rules.  
 Various properties such as `-ms-interpolation-mode` are also considered unknown for the same reason and raise warnings.  
