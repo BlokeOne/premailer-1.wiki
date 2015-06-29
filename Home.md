@@ -121,3 +121,28 @@ Various properties such as `-ms-interpolation-mode` are also considered unknown 
 ### HTML attributes created additionally
 Certain HTML attributes are also created on the HTML if the CSS contains any ones that are easily translated into HTML attributes. For example, if you have this CSS: `td { background-color:#eee; }` then this is transformed into `style="background-color:#eee"` AND as an HTML attribute `bgcolor="#eee"`.
 Having these extra attributes basically as a "backup" for really bad email clients that can't even take the style attributes. A lot of professional HTML newsletters such as Amazon's use this. You can disable some attributes in `disable_basic_attributes`
+
+### Gathering Metadata
+
+To enable metadata, you must add `metadata=True` for example:
+
+    def transform(html, base_url=None):
+        return Premailer(html, metadata=True).transform()
+
+When this is enabled, transform will return both its usual transformed code and metadata.  
+We suggest using `prettyprint` for readability.  
+
+    import pprint 
+    
+    p = Premailer(html)
+    pp = pprint.PrettyPrinter(indent=2)
+    transformed_html, meta = transform(html)
+    print transformed_html
+    print pp.pprint(meta)
+
+### Error Reporting
+
+Error-reporting is enabled by default, but can be disabled:  
+
+    def transform(html, base_url=None):
+        return Premailer(html, disable_exceptions=True).transform()
