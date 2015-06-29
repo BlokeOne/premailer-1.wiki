@@ -106,9 +106,13 @@ A basic example:
     <body><h1 class="heading" style="color:red"><a href="http://google.com/">Title</a></h1></body>
     </html>
 
-Unit tests can be run from the command line using the following command.  test_premailer.py must be run from the command line.  
+Unit tests can be run from the command line using the following command.  test_premailer.py must be run from the command line using:  
 
     >>> nosetests premailer/test_premailer.py   
+
+If you are using Python Version 3+, use:
+
+    >>> python2.7 -m nose premailer/test_premailer.py
 
 ### Unknown Rules and Properties
 `@keyframes` raises a warning as is considered unknown since it is not in cssutils’ collection of rules.  
